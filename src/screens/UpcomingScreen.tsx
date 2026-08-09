@@ -16,6 +16,7 @@ import { EmptyState } from '../components/EmptyState';
 import { Screen } from '../components/Screen';
 import { SubscriptionCard } from '../components/SubscriptionCard';
 import { useNow } from '../hooks/useNow';
+import { notificationsSupported } from '../services/notifications';
 import { useSettings } from '../state/SettingsContext';
 import { useSubscriptions } from '../state/SubscriptionsContext';
 import { useTheme } from '../theme/ThemeContext';
@@ -42,7 +43,7 @@ export function UpcomingScreen() {
   /** The moment the reminder for `id` will fire, or null if none is scheduled. */
   const reminderFor = (id: string): Date | null => {
     const sub = items.find((item) => item.id === id);
-    if (!sub || !settings.notificationsEnabled) return null;
+    if (!sub || !settings.notificationsEnabled || !notificationsSupported) return null;
     return computeReminderDate(
       effectiveRenewalDate(sub, now),
       resolveLeadHours(sub, settings.defaultLeadHours),
@@ -92,7 +93,9 @@ export function UpcomingScreen() {
                 <Text style={[styles.reminderText, { color: theme.colors.textMuted }]}>
                   {reminder
                     ? `Reminder ${formatDateTime(reminder)}`
-                    : 'No reminder scheduled — this charge is already inside the warning window'}
+                    : !notificationsSupported
+                      ? 'Reminders unavailable on this build'
+                      : 'No reminder scheduled — this charge is already inside the warning window'}
                 </Text>
               </View>
             </View>

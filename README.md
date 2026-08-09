@@ -104,16 +104,46 @@ npm run ios
 | `npm run typecheck` | Type-checks the whole project with `tsc --noEmit` |
 | `npm run web` | Runs the app in a browser (used for the screenshots above) |
 
-### A note on notifications
+### Important: reminders need a development build on Android
 
-Local notifications work in **Expo Go on both platforms** — no development build and no
-push server are needed, because TrialGuard never sends a remote push. The first time you
-save a subscription the app asks for notification permission. Use **Settings →
-Diagnostics → Send a test** to confirm delivery works on your device without waiting 48
-hours.
+TrialGuard only ever schedules **local** notifications — there is no push server and no
+device token. Even so, `expo-notifications` **cannot be used in Expo Go on Android**.
 
-Notifications are not supported by React Native Web, so the diagnostics counter reads `0`
-in the browser. On a phone it shows the real number of alerts queued with the OS.
+The reason is not the feature, it is the import. `expo-notifications/build/index.js`
+re-exports `DevicePushTokenAutoRegistration.fx`, which registers a device-push-token
+listener at module scope, and that helper `throw`s on Android inside Expo Go (remote push
+was removed from Expo Go in SDK 53). The throw happens while the module is being
+evaluated, so a plain top-level `import` crashes the app on launch regardless of which
+APIs you actually call.
+
+The app handles this rather than crashing: `expo-notifications` is `require`d lazily and
+only on builds that can load it. In Expo Go on Android everything else works normally —
+navigation, state, persistence, currency conversion — and the UI states plainly that
+reminders are unavailable instead of showing an alert time that will never fire.
+
+| Where you run it | Reminders |
+| --- | --- |
+| **Development build** (Android or iOS) | Full functionality — this is the intended target |
+| Expo Go on **iOS** | Works (local notifications only) |
+| Expo Go on **Android** | Unavailable; the app runs and says so |
+| Web (`npm run web`) | Unavailable; used for preview and screenshots only |
+
+To get a development build with working reminders:
+
+```bash
+npx eas build --profile development --platform android
+```
+
+Install the resulting APK, then start the server with:
+
+```bash
+npx expo start --dev-client
+```
+
+Once running on a development build, the first save asks for notification permission. Use
+**Settings → Diagnostics → Send a test** to confirm delivery in about five seconds rather
+than waiting 48 hours, and the counter above it shows how many alerts are genuinely queued
+with the OS.
 
 ---
 
@@ -335,6 +365,10 @@ real rather than stubbed.
 
 ### Known issues
 
+- **Expo Go on Android cannot schedule reminders.** `expo-notifications` throws while its
+  module is being evaluated inside Expo Go on Android, so the app loads it lazily and
+  disables reminders there rather than crashing. A development build is required for the
+  headline feature — see [the note above](#important-reminders-need-a-development-build-on-android).
 - **Web is for preview only.** The app runs in a browser (that is how the screenshots were
   taken), but `expo-notifications` has no web implementation, so reminders do not fire and
   the diagnostics counter reads `0`. The native date picker is also unavailable on web.
@@ -394,11 +428,21 @@ app leans on is local-first design — on-device storage and local notifications
 whole feature set with no server, no account and no personal data leaving the phone, which
 is simultaneously cheaper to run, more private, and fully functional offline.
 
-**What I would do differently.** I would add Detox end-to-end tests earlier; the unit tests
-caught all the logic bugs but every navigation and layout issue was found by hand. One
-example: the bottom tab labels were being flex-shrunk and clipped on any device reporting
-no bottom safe-area inset, which no unit test would ever have caught — it needed the app
-in front of me at a real viewport size.
+**The platform bites in places the docs don't warn you about.** The Expo documentation says
+local notifications remain available in Expo Go, which is true of the *feature* — but
+`expo-notifications` still crashes on import inside Expo Go on Android, because a
+push-token listener runs at module scope and throws before any of your code executes.
+Reading the documentation was not enough; I only found it by running the app on a real
+phone and then reading the library's own source. The fix — loading the module lazily and
+letting the app degrade with an honest message instead of a red screen — is better
+engineering than the version that "worked" on paper.
+
+**What I would do differently.** I would test on a physical device far earlier, and add
+Detox end-to-end tests. The unit tests caught every logic bug, but each of the three real
+defects I shipped and then fixed was invisible to them: the notification import crash,
+bottom tab labels being flex-shrunk and clipped on any device reporting no bottom
+safe-area inset, and a truncated button label. None of those are logic errors, and none
+would ever fail an assertion — they needed the app in front of me on a real screen.
 
 ---
 

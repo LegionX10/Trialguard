@@ -32,6 +32,7 @@ import { Snackbar } from '../components/Snackbar';
 import { StatTile } from '../components/StatTile';
 import { SubscriptionCard } from '../components/SubscriptionCard';
 import { useNow } from '../hooks/useNow';
+import { notificationsUnavailableReason } from '../services/notifications';
 import { useSettings } from '../state/SettingsContext';
 import { useSubscriptions } from '../state/SubscriptionsContext';
 import { useTheme } from '../theme/ThemeContext';
@@ -152,7 +153,9 @@ export function HomeScreen() {
     <View style={styles.header}>
       {error ? <Banner tone="error" message={error} onDismiss={clearError} /> : null}
 
-      {!settings.notificationsEnabled ? (
+      {notificationsUnavailableReason ? (
+        <Banner tone="warning" message={notificationsUnavailableReason} />
+      ) : !settings.notificationsEnabled ? (
         <Banner
           tone="warning"
           message="Reminders are switched off, so you will not be warned before a charge."

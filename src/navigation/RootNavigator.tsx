@@ -14,8 +14,6 @@
  */
 
 import React, { useEffect, useRef } from 'react';
-import { Platform } from 'react-native';
-import * as Notifications from 'expo-notifications';
 import {
   DarkTheme,
   DefaultTheme,
@@ -27,6 +25,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
+import { addNotificationResponseListener } from '../services/notifications';
 import { AboutScreen } from '../screens/AboutScreen';
 import { EditSubscriptionScreen } from '../screens/EditSubscriptionScreen';
 import { HomeScreen } from '../screens/HomeScreen';
@@ -122,16 +121,12 @@ export function RootNavigator() {
    * React tree.
    */
   useEffect(() => {
-    if (Platform.OS === 'web') return;
-    const subscription = Notifications.addNotificationResponseReceivedListener(
-      (response) => {
-        const id = response.notification.request.content.data?.subscriptionId;
-        if (typeof id === 'string' && navigationRef.current?.isReady()) {
-          navigationRef.current.navigate('SubscriptionDetail', { id });
-        }
-      },
-    );
-    return () => subscription.remove();
+    const subscription = addNotificationResponseListener((id) => {
+      if (navigationRef.current?.isReady()) {
+        navigationRef.current.navigate('SubscriptionDetail', { id });
+      }
+    });
+    return () => subscription?.remove();
   }, []);
 
   const navTheme = {

@@ -18,6 +18,10 @@ import { Card } from '../components/Card';
 import { Screen } from '../components/Screen';
 import { getCategory } from '../constants';
 import { useNow } from '../hooks/useNow';
+import {
+  notificationsSupported,
+  notificationsUnavailableReason,
+} from '../services/notifications';
 import { useSettings } from '../state/SettingsContext';
 import { useSubscriptions } from '../state/SubscriptionsContext';
 import { useTheme } from '../theme/ThemeContext';
@@ -79,6 +83,7 @@ export function SubscriptionDetailScreen() {
 
   const reminderAt = useMemo(() => {
     if (!subscription || !renewal) return null;
+    if (!notificationsSupported) return null;
     if (!settings.notificationsEnabled || subscription.status === 'cancelled')
       return null;
     return computeReminderDate(
@@ -228,11 +233,13 @@ export function SubscriptionDetailScreen() {
             </>
           ) : (
             <Text style={[styles.reminderSub, { color: theme.colors.textMuted }]}>
-              {subscription.status === 'cancelled'
-                ? 'Cancelled subscriptions do not generate reminders.'
-                : !settings.notificationsEnabled
-                  ? 'Reminders are switched off in Settings.'
-                  : 'The reminder time for this charge has already passed.'}
+              {!notificationsSupported
+                ? notificationsUnavailableReason
+                : subscription.status === 'cancelled'
+                  ? 'Cancelled subscriptions do not generate reminders.'
+                  : !settings.notificationsEnabled
+                    ? 'Reminders are switched off in Settings.'
+                    : 'The reminder time for this charge has already passed.'}
             </Text>
           )}
         </Card>

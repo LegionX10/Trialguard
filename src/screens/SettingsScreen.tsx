@@ -32,6 +32,7 @@ import { SettingRow } from '../components/SettingRow';
 import { CURRENCIES, LEAD_TIME_OPTIONS } from '../constants';
 import {
   getScheduledCount,
+  notificationsUnavailableReason,
   requestPermission,
   sendTestReminder,
 } from '../services/notifications';
@@ -145,6 +146,10 @@ export function SettingsScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         {notice ? (
           <Banner tone="info" message={notice} onDismiss={() => setNotice(null)} />
+        ) : null}
+
+        {notificationsUnavailableReason ? (
+          <Banner tone="warning" message={notificationsUnavailableReason} />
         ) : null}
 
         {/* Reminders */}
