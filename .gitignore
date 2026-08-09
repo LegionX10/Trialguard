@@ -42,3 +42,8 @@ coverage/
 # generated native folders
 /ios
 /android
+
+# editor/agent tooling
+.claude/
+AGENTS.md
+CLAUDE.md
