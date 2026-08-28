@@ -1,14 +1,12 @@
-# TrialGuard — Free-Trial & Subscription Expiry Tracker
+# TrialGuard - Free-Trial & Subscription Expiry Tracker
 
 A React Native (Expo) app that stops free trials and subscriptions charging you by surprise.
 
 People sign up for a trial, forget it, and get billed weeks later for something they never
-used. TrialGuard is a checklist of everything you pay for: enter the service, cost and
+used. I thought of this idea after a friend of mine got charged 100$ repeatedly without his knowledge. TrialGuard is a checklist of everything you pay for: enter the service, cost and
 renewal date, and it schedules a local notification **48 hours before the charge** so there
 is still time to cancel. Everything stays on the device — no account, no bank connection,
 no server.
-
-Built for the *Mobile Applications (UFCF7H-15-3)* Practical Skills Assessment.
 
 ---
 
@@ -69,7 +67,7 @@ npx eas-cli@latest build --profile preview --platform android
 
 **Tracking**
 
-- **Trials and subscriptions** — name, cost, currency, billing cycle (weekly to yearly, or
+- **Trials and subscriptions** name, cost, currency, billing cycle (weekly to yearly, or
   a custom day interval), renewal date, category and notes.
 - **48-hour reminder**, scheduled locally on save. Configurable app-wide and overridable
   per subscription (12h, 24h, 48h, 3 days, 7 days).
@@ -93,7 +91,7 @@ npx eas-cli@latest build --profile preview --platform android
 - **Trial exposure** — money committed to trials that convert unless cancelled — plus a
   per-category breakdown.
 
-**Quality of life** — light/dark/system theme · pull-to-refresh rebuilds the OS reminder
+**Quality of life** - light/dark/system theme · pull-to-refresh rebuilds the OS reminder
 queue · diagnostics showing how many alerts are genuinely queued · erase-all-data · an
 in-app licences screen.
 
@@ -148,7 +146,7 @@ failing the whole load, and settings merge over defaults so older data still ope
 
 **Notification lifecycle.** The OS owns the queue, and it can drift from the app after a
 reinstall, a settings change, or a renewal rolling over while the app was closed. So the
-whole queue is rebuilt on cold start and after any global reminder change — one bulk
+whole queue is rebuilt on cold start and after any global reminder change - one bulk
 cancel, then one fresh schedule per subscription. Slightly more work, but the state can
 never be subtly wrong.
 
@@ -181,7 +179,7 @@ by `ErrorBoundary` with a retry.
 
 ## Accessibility
 
-- Every interactive element has an `accessibilityRole` and descriptive label — list rows
+- Every interactive element has an `accessibilityRole` and descriptive label - list rows
   announce service, price, cycle and countdown in one sentence.
 - Colour is never the sole signal: urgency is stated in text, and the active tab uses a
   filled icon as well as a tint.
@@ -199,15 +197,15 @@ by `ErrorBoundary` with a retry.
   module is being evaluated there, so the app loads it lazily and disables reminders rather
   than crashing. A limitation of Expo Go, not the app — the [APK](#download) runs the same
   code with reminders working, verified on a physical device.
-- **Web is preview only** — no notification or native date-picker support.
+- **Web is preview only** - no notification or native date-picker support.
 - **Force-stopping on Android** can drop pending alarms; the queue rebuilds on next launch.
 - **Currency conversion needs one online moment.** With no network and no cache, Insights
   counts only home-currency entries, and says so on screen.
-- **iOS untested on hardware** — no Mac available. Code paths are platform-guarded and the
+- **iOS untested on hardware** - no Mac available. Code paths are platform-guarded and the
   bundle builds, but real-device verification is outstanding.
-- **No automated UI tests** — coverage is unit-level; screens were tested manually.
+- **No automated UI tests** - coverage is unit-level; screens were tested manually.
 
-**Future improvements** — home-screen widget · import from receipts or bank CSV · shared
+**Future improvements** - home-screen widget · import from receipts or bank CSV · shared
 household subscriptions · per-service cancellation deep links · encrypted cloud backup ·
 Detox end-to-end tests · localisation.
 
@@ -228,7 +226,7 @@ subtly wrong. Showing the exact reminder time on two screens came from the same 
 the promise is only worth something if the user can check it.
 
 **The platform bites where the docs don't warn you.** Expo's documentation says local
-notifications remain available in Expo Go, which is true of the *feature* — but the library
+notifications remain available in Expo Go, which is true of the *feature* - but the library
 still crashes on import on Android, because a push-token listener runs at module scope and
 throws before any of your code executes. Reading the docs wasn't enough; I found it by
 running on a real phone and then reading the library's source. Loading the module lazily
@@ -238,11 +236,11 @@ providers, one pure reducer, no extra dependency.
 
 **What I would do differently.** Test on a physical device far earlier, and add Detox
 tests. The unit tests caught every logic bug, but all three defects I actually shipped were
-invisible to them — the notification import crash, tab labels being flex-shrunk and clipped
+invisible to them - the notification import crash, tab labels being flex shrunk and clipped
 on devices reporting no bottom safe-area inset, and a truncated button label. None are
-logic errors; they needed the app in front of me on a real screen.
+logic errors, they needed the app in front of me on a real screen.
 
-On licensing (MO4): every dependency is MIT, listed here and in-app on the About screen,
+On licensing : every dependency is MIT, listed here and in-app on the About screen,
 and the exchange-rate provider's attribution is honoured with a visible credit. The app
 leans on local-first design — on-device storage and local notifications deliver the whole
 feature set with no server and no personal data leaving the phone.
