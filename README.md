@@ -50,8 +50,8 @@ EAS `preview` profile · commit `8ba7e6f` · SDK 57 ·
 Requires **Node.js 22.13+** and the **Expo Go** app or an Android/iOS emulator.
 
 ```bash
-git clone <your-repository-url>
-cd trialguard
+git clone https://github.com/LegionX10/Trialguard.git
+cd Trialguard
 npm install
 npm start
 ```
