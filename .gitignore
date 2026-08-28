@@ -47,3 +47,6 @@ coverage/
 .claude/
 AGENTS.md
 CLAUDE.md
+
+# built binaries (attach to a GitHub Release instead of committing)
+build/
