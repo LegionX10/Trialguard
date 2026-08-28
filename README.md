@@ -16,7 +16,7 @@ no server.
 
 ## Download
 
-**[⬇ Android APK](https://expo.dev/artifacts/eas/NIgTmP4cQom-TYZtM8wz-ueY8l7J--9yOgsKrQYcjK4.apk)**
+**[⬇ Download the Android APK](https://github.com/LegionX10/Trialguard/releases/download/v1.0.0/application-fd37527b-e7b0-4968-b92c-04d6381c67e4.apk)** (79 MB)
 — installs on any Android device with reminders fully working. No dev server, no account.
 
 Allow the "unknown source" warning, then grant notification permission on first launch.
@@ -26,7 +26,8 @@ Allow the "unknown source" warning, then grant notification permission on first 
 > [Known issues](#known-issues--future-improvements). The app says so rather than failing
 > silently, but only the APK above demonstrates the feature.
 
-EAS `preview` profile · commit `8ba7e6f` · SDK 57 ·
+Also on the [releases page](https://github.com/LegionX10/Trialguard/releases/tag/v1.0.0).
+Built with EAS (`preview` profile) from commit `8ba7e6f`, Expo SDK 57 ·
 [build log](https://expo.dev/accounts/legionx11/projects/trialguard/builds/fd37527b-e7b0-4968-b92c-04d6381c67e4)
 
 ---
