@@ -17,8 +17,31 @@ Built for the *Mobile Applications (UFCF7H-15-3)* Practical Skills Assessment.
 
 ---
 
+## Download and run it
+
+**[⬇ Download the Android APK](https://expo.dev/artifacts/eas/NIgTmP4cQom-TYZtM8wz-ueY8l7J--9yOgsKrQYcjK4.apk)**
+— install on any Android device and everything works immediately, including the 48-hour
+reminders. No dev server, no build step, no account.
+
+Android will warn about installing from an unknown source; allow it. On first launch the
+app asks for notification permission — grant it, then use **Settings → Diagnostics → Send
+a test** to see a real notification arrive in about five seconds.
+
+> **Please do not evaluate reminders in Expo Go on Android.** They cannot work there, for
+> a platform reason explained in [the notifications section](#important-reminders-need-a-development-build-on-android).
+> The app detects this and says so rather than failing silently, but only the APK above
+> demonstrates the feature.
+
+Build details: EAS `preview` profile · commit `8ba7e6f` · Expo SDK 57 ·
+[build log](https://expo.dev/accounts/legionx11/projects/trialguard/builds/fd37527b-e7b0-4968-b92c-04d6381c67e4)
+
+To run from source instead, see [Installation & running](#installation--running).
+
+---
+
 ## Table of contents
 
+- [Download and run it](#download-and-run-it)
 - [Screenshots](#screenshots)
 - [Installation & running](#installation--running)
 - [Features](#features)
@@ -128,19 +151,26 @@ reminders are unavailable instead of showing an alert time that will never fire.
 | Expo Go on **Android** | Unavailable; the app runs and says so |
 | Web (`npm run web`) | Unavailable; used for preview and screenshots only |
 
-To get a development build with working reminders:
+**A ready-built APK with working reminders is linked at the top of this README** — install
+that and everything works, with no build step and no dev server.
+
+To rebuild it yourself:
 
 ```bash
-npx eas build --profile development --platform android
+npx eas-cli@latest build --profile preview --platform android
 ```
 
-Install the resulting APK, then start the server with:
+Or, for a development build that connects to Metro with hot reload:
+
+```bash
+npx eas-cli@latest build --profile development --platform android
+```
 
 ```bash
 npx expo start --dev-client
 ```
 
-Once running on a development build, the first save asks for notification permission. Use
+On any of these builds, the first save asks for notification permission. Use
 **Settings → Diagnostics → Send a test** to confirm delivery in about five seconds rather
 than waiting 48 hours, and the counter above it shows how many alerts are genuinely queued
 with the OS.
@@ -367,8 +397,9 @@ real rather than stubbed.
 
 - **Expo Go on Android cannot schedule reminders.** `expo-notifications` throws while its
   module is being evaluated inside Expo Go on Android, so the app loads it lazily and
-  disables reminders there rather than crashing. A development build is required for the
-  headline feature — see [the note above](#important-reminders-need-a-development-build-on-android).
+  disables reminders there rather than crashing. This is a limitation of Expo Go, not of
+  the app: the [APK linked above](#download-and-run-it) runs the same code with reminders
+  fully working, verified on a physical Android device.
 - **Web is for preview only.** The app runs in a browser (that is how the screenshots were
   taken), but `expo-notifications` has no web implementation, so reminders do not fire and
   the diagnostics counter reads `0`. The native date picker is also unavailable on web.
