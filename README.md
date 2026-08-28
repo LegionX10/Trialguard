@@ -8,7 +8,7 @@ renewal date, and it schedules a local notification **48 hours before the charge
 is still time to cancel. Everything stays on the device — no account, no bank connection,
 no server.
 
-**Repository:** https://github.com/LegionX10/Trailguard
+**Repository:** https://github.com/LegionX10/Trialguard
 **Module:** Mobile Applications (UFCF7H-15-3) — Practical Skills Assessment
 **Student:** Lujain Shakeeb
 
