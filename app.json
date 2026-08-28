@@ -44,6 +44,12 @@
           "enableBackgroundRemoteNotifications": false
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "24099d81-c270-421b-850b-4359ef6959d6"
+      }
+    },
+    "owner": "legionx11"
   }
 }
